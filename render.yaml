@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: festival-growth-command-center
+    runtime: node
+    plan: starter            # persistent disks need a paid instance
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DB_PATH
+        value: /var/data/workspace.db
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    disk:
+      name: workspace
+      mountPath: /var/data
+      sizeGB: 1

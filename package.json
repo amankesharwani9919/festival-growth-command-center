@@ -1,0 +1,27 @@
+{
+  "name": "festival-growth-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Festival Growth Command Center - attendee growth analytics, campaign/experiment/task management and a data-grounded AI growth copilot.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "build:artifact": "vite build --mode artifact",
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.1.0"
+  }
+}
